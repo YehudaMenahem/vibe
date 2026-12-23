@@ -141,6 +141,22 @@ describe("AttentionBox", () => {
       expect(link).toBeInTheDocument();
       expect(actionButton).toBeInTheDocument();
     });
+
+    it("renders inline anchors inside content", () => {
+      render(
+        <AttentionBox>
+          <>
+            See the <a href="/docs">docs</a> for details.
+          </>
+        </AttentionBox>
+      );
+
+      const inlineLink = screen.getByRole("link", { name: "docs" });
+      expect(inlineLink).toHaveAttribute("href", "/docs");
+      // Styles: AttentionBox.module.scss remaps --link-color and underlines anchors
+      // so inline links match AttentionBoxLink (jsdom does not apply SCSS module rules).
+      expect(screen.getByRole("status")).toHaveClass("attention", "primary");
+    });
   });
 
   describe("Animation", () => {

@@ -19,6 +19,10 @@
   position: relative;
   overflow: hidden;
 
+  /* Inline Link / <a> in text should match AttentionBoxLink (action `link` prop):
+   * remap --link-color so Typography and Link pick up primary text colour. */
+  --link-color: var(--primary-text-color);
+
   &.animate {
     animation: attentionBoxAnimation 200ms var(--motion-timing-transition);
   }
@@ -41,5 +45,17 @@
 
   &.neutral {
     background-color: var(--allgrey-background-color);
+  }
+
+  /* Always underline, same as AttentionBoxLink. Combined with a type class for
+   * specificity over Typography's `> a` and Link's `.link` rules. */
+  &.primary,
+  &.positive,
+  &.negative,
+  &.warning,
+  &.neutral {
+    a {
+      text-decoration: underline;
+    }
   }
 }
